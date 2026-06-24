@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="assets/css/global/global.css">
+        <link rel="stylesheet" href="assets/css/pages/minhas-reservas/minhas-reservas.css">
+
+        <title>Minhas Reservas</title>
+    </head>
+    <body>
+        <header id="header"></header>
+        <aside id="aside"></aside>
+
+        <main class="reservas">
+
+            <section>
+                <h1>Minhas Reservas</h1>
+                <span class="subtitle">Gerencie seus agendamentos</span>
+            </section>
+
+            <div class="reservas-filtros">
+                <div class="custom-select" id="filtro-tipo">
+                    <button class="custom-select-trigger" type="button">
+                        <span class="custom-select-label">Todos os tipos</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <ul class="custom-select-dropdown">
+                        <li class="custom-select-option" data-value="todos">Todos os tipos</li>
+                        <li class="custom-select-option" data-value="salas">Salas de Reunião</li>
+                        <li class="custom-select-option" data-value="estacoes">Estações de Trabalho</li>
+                    </ul>
+                </div>
+                
+                <div class="custom-select" id="filtro-status">
+                    <button class="custom-select-trigger" type="button">
+                        <span class="custom-select-label">Qualquer status</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <ul class="custom-select-dropdown">
+                        <li class="custom-select-option" data-value="todos">Qualquer status</li>
+                        <li class="custom-select-option" data-value="confirmadas">Confirmadas</li>
+                        <li class="custom-select-option" data-value="canceladas">Canceladas</li>
+                        <li class="custom-select-option" data-value="concluidas">Concluídas</li>
+                    </ul>
+                </div>
+                <button class="btn-filtrar-simples">Filtrar</button>
+            </div>
+
+            <section class="reservas-secao">
+                <h3 class="reservas-secao-titulo">Próximas</h3>
+                <div class="reservas-table-wrapper">
+                <table class="reservas-table">
+                    <thead>
+                        <tr>
+                            <th>Espaço</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Convidados</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-proximas"></tbody>
+                </table>
+                </div>
+            </section>
+
+            <section class="reservas-secao">
+                <h3 class="reservas-secao-titulo">Histórico</h3>
+                <div class="reservas-table-wrapper">
+                <table class="reservas-table">
+                    <thead>
+                        <tr>
+                            <th>Espaço</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-historico"></tbody>
+                </table>
+                </div>
+            </section>
+
+        </main>
+
+        <dialog id="modal-editar">
+            <div class="modal-header">
+                <h3 class="modal-title">Editar Reserva</h3>
+                <button type="button" class="close-modal" data-modal="modal-editar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Espaço</label>
+                    <select id="editar-espaco"></select>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>Data</label>
+                        <input type="text" id="editar-data" class="modal-date-input" placeholder="dd/mm/aaaa"> 
+                    </div>
+                    <div class="input-group">
+                        <label>Início</label>
+                        <input type="time" id="editar-inicio">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Término</label>
+                    <input type="time" id="editar-fim">
+                </div>
+
+                <div class="input-group" id="editar-grupo-convidados">
+                    <label>Convidados <span id="editar-contador-convidados" class="editar-contador"></span></label>
+                    <div class="modal-convidados-lista" id="editar-lista"></div>
+                </div>
+
+                <div class="input-group" id="editar-grupo-adicionar">
+                    <label>Adicionar convidado</label>
+                    <div class="conv-adicionar-row">
+                        <select id="editar-novo-convidado">
+                            <option value="">Selecionar usuário...</option>
+                        </select>
+                        <button type="button" class="conv-adicionar-btn">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="close-modal" data-modal="modal-editar">Cancelar</button>
+                <button type="button" class="btn-confirmar">Confirmar</button>
+            </div>
+        </dialog>
+
+        <dialog id="modal-convidados">
+            <div class="modal-detalhe-header">
+                <h3 class="modal-detalhe-titulo" id="conv-titulo"></h3>
+                <button type="button" class="modal-detalhe-fechar close-modal" data-modal="modal-convidados">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-detalhe-body">
+                <p class="modal-convidados-subtitulo" id="conv-subtitulo"></p>
+                <div class="modal-convidados-lista" id="conv-lista"></div>
+                <p class="modal-convidados-rodape" id="conv-rodape"></p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="close-modal" data-modal="modal-convidados">Fechar</button>
+            </div>
+        </dialog>
+
+        <dialog id="modal-cancelar-reserva">
+            <div class="modal-detalhe-header">
+                <h3 class="modal-detalhe-titulo">Cancelar Reserva</h3>
+                <button type="button" class="modal-detalhe-fechar close-modal" data-modal="modal-cancelar-reserva">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-detalhe-body">
+                <p class="modal-detalhe-descricao">Tem certeza que deseja cancelar esta reserva?</p>
+
+                <div class="modal-detalhe-linhas">
+                    <div class="modal-detalhe-linha">
+                        <span class="modal-detalhe-label">Espaço</span>
+                        <span class="modal-detalhe-valor" id="modal-cancelar-espaco"></span>
+                    </div>
+                    <div class="modal-detalhe-linha">
+                        <span class="modal-detalhe-label">Data</span>
+                        <span class="modal-detalhe-valor" id="modal-cancelar-data"></span>
+                    </div>
+                    <div class="modal-detalhe-linha">
+                        <span class="modal-detalhe-label">Horário</span>
+                        <span class="modal-detalhe-valor" id="modal-cancelar-horario"></span>
+                    </div>
+                </div>
+
+                <p class="modal-detalhe-aviso">O espaço será liberado para outros colaboradores.</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="modal-detalhe-btn-cancelar close-modal" data-modal="modal-cancelar-reserva">Cancelar</button>
+                <button type="button" class="modal-detalhe-btn-confirmar-cancelamento">Confirmar</button>
+            </div>
+        </dialog>
+
+        <div id="toast-container"></div>
+
+        <script src="assets/js/partes/menu.js"></script>
+        <script src="assets/js/partes/notificacoes.js"></script>
+        <script src="assets/js/modal/modal.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/pt.js"></script>
+        <script src="assets/js/minhas-reservas/minhas-reservas.js"></script>
+    </body>
+</html>

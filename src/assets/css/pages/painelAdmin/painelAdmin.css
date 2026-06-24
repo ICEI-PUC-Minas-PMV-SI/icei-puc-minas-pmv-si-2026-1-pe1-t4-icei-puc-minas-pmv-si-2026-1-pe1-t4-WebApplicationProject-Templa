@@ -1,0 +1,1383 @@
+@import "../../global/global.css";
+@import "../painelAdmin/partials/modalExcluirReserva.css";
+
+main {
+    padding: 24px 50px;
+    overflow-x: hidden;
+}
+
+.painel-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.painel-admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tabs {
+    margin-top: 20px;
+}
+
+.tabs-list {
+    position: relative;
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--color-border-card);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tabs-list::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    padding: 12px 0;
+    cursor: pointer;
+    color: var(--color-text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tab.active {
+    color: var(--color-heading);
+}
+
+.tab-indicator {
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background-color: var(--color-heading);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+[data-tab-content] {
+    display: none;
+}
+
+.filtros-container[data-tab-content].active {
+    display: flex;
+}
+
+.tabela-container[data-tab-content].active,
+.espacos-container[data-tab-content].active,
+.usuarios-container[data-tab-content].active {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.filtros-container {
+    gap: var(--spacing-sm);
+    padding-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.filtros-container .btn-action {
+    background-color: transparent;
+    border: 1px solid var(--color-border-card);
+    color: var(--color-text-md);
+}
+
+.filtros-container .btn-action:hover {
+    background: var(--color-border-card);
+    color: var(--color-text-md);
+    outline: none;
+}
+
+.usuarios-busca .btn-action {
+    background-color: transparent;
+    border: 1px solid var(--color-border-card);
+    color: var(--color-text-md);
+}
+
+.usuarios-busca .btn-action:hover {
+    background: var(--color-border-card);
+    color: var(--color-text-md);
+    outline: none;
+}
+
+.date-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    overflow: hidden;
+    width: 220px;
+}
+
+.date-wrapper .date-input {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    color: var(--color-text-md);
+    font: var(--text-md);
+    cursor: pointer;
+}
+
+.date-wrapper .calendar-icon {
+    position: absolute;
+    right: var(--spacing-sm);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.campo-filtro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: transparent;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 44px;
+}
+
+.campo-filtro input,
+.campo-filtro select {
+    border: none;
+    background: transparent;
+    font: var(--text-md);
+    color: var(--color-text-md);
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    min-width: 0;
+}
+
+.campo-filtro img {
+    height: 18px;
+    width: 18px;
+    margin-left: 10px;
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+.custom-select {
+    position: relative;
+}
+
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-text-md);
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 44px;
+    font: var(--text-md);
+    justify-content: space-between;
+}
+
+.custom-select-trigger svg {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.custom-select.open .custom-select-trigger {
+    border-color: var(--color-heading);
+}
+
+.custom-select.open .custom-select-trigger svg {
+    transform: rotate(180deg);
+}
+
+.custom-select-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    min-width: 100%;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-heading);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    z-index: 10;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.custom-select.open .custom-select-dropdown {
+    display: block;
+}
+
+.custom-select-option {
+    padding: 8px 14px;
+    cursor: pointer;
+    color: var(--color-text-md);
+    white-space: nowrap;
+    font: var(--text-md);
+}
+
+.custom-select-option:hover {
+    background-color: var(--color-border-card);
+}
+
+.tabela-container {
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+.tabela-reservas {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-reservas th {
+    text-align: left;
+    padding: 12px 18px;
+    font: var(--text-md);
+    color: var(--color-heading);
+    font-weight: 600;
+}
+
+.tabela-reservas td {
+    padding: 16px 18px;
+    font: var(--text-md);
+    border-top: 1px solid var(--color-border-card);
+}
+
+.tabela-reservas tbody tr:hover {
+    background-color: var(--color-background);
+    filter: brightness(0.97);
+}
+
+.status {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.status.confirmado {
+    background-color: var(--color-badge-green);
+    color: var(--color-text-green);
+}
+
+.close-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-md);
+    font: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.badge-admin {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.badge-usuario {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+}
+
+.badge-confirmada {
+    background-color: var(--color-badge-green);
+    color: var(--color-text-green);
+}
+
+.badge-cancelada {
+    background-color: var(--color-badge-red);
+    color: var(--color-text-red);
+}
+
+.badge-concluida {
+    background-color: #e8e8e8;
+    color: #555555;
+}
+
+.btn-action {
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+    cursor: pointer;
+    font: var(--text-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.btn-action:hover {
+    background: var(--color-heading);
+    outline: 1px solid var(--color-border-card);
+    transition: 0.2s ease;
+}
+
+.btn-action-principal {
+    padding: 1rem var(--spacing-md);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-heading);
+    border: 1px solid var(--color-heading);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-heading);
+    color: #fff;
+    opacity: 1;
+}
+
+.btn-excluir-reserva-admin,
+.btn-reativar-reserva-admin {
+    width: 90px !important;
+    padding: 10px 8px !important;
+    text-align: center;
+    justify-content: center;
+    background-color: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+    border-radius: 6px;
+    font: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn-excluir-reserva-admin:hover,
+.btn-reativar-reserva-admin:hover {
+    opacity: 0.8;
+    outline: none;
+    background-color: var(--color-btn-primary);
+}
+
+.aba-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.usuarios-busca {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.input-busca {
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 44px;
+    color: var(--color-text-md);
+    outline: none;
+    background: transparent;
+    min-width: 200px;
+    flex: 1;
+}
+
+.modal-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-campo label {
+    font: var(--text-sm);
+    color: var(--color-text-md);
+    font-weight: 500;
+}
+
+.modal-campo input {
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 44px;
+    background: transparent;
+    outline: none;
+    font: var(--text-md);
+    color: var(--color-text-md);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-campo-row {
+    display: flex;
+    gap: 16px;
+}
+
+.modal-campo-row .modal-campo,
+.modal-campo-row .input-group {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-confirmacao-btn-danger {
+    background-color: #b91c1c;
+}
+
+.modal-confirmacao-btn-danger:hover {
+    background-color: #991b1b;
+    opacity: 1;
+}
+
+.btn-ativar-confirmar {
+    background-color: var(--color-text-green) !important;
+    border-color: var(--color-text-green) !important;
+    color: #fff !important;
+}
+
+.btn-ativar-confirmar:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 1024px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .tabela-reservas th,
+    .tabela-reservas td {
+        padding: 10px 10px;
+        white-space: normal;
+        font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+    }
+
+    .tabela-container {
+        overflow-x: hidden;
+    }
+
+    .tabela-reservas {
+        min-width: unset;
+    }
+
+    .tabela-reservas .btn-action {
+        padding: 8px clamp(8px, 1.5vw, 16px);
+        font-size: clamp(0.7rem, 1.2vw, 0.875rem);
+    }
+}
+
+.flatpickr-calendar {
+    background: var(--color-background);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    font-family: var(--main-font);
+}
+
+.flatpickr-months {
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--color-border-card);
+}
+
+.flatpickr-month {
+    color: var(--color-heading);
+}
+
+.flatpickr-current-month {
+    font: var(--heading-4);
+    color: var(--color-heading);
+}
+
+.flatpickr-monthDropdown-months,
+.numInputWrapper input {
+    font: var(--text-md);
+    color: var(--color-heading);
+    background: transparent;
+}
+
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    color: var(--color-text-md);
+    fill: var(--color-text-md);
+    transition: all 0.2s ease;
+}
+
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg {
+    fill: var(--color-text-md);
+    transition: fill 0.2s ease;
+}
+
+.flatpickr-prev-month:hover,
+.flatpickr-next-month:hover,
+.flatpickr-calendar .flatpickr-prev-month:hover svg,
+.flatpickr-calendar .flatpickr-next-month:hover svg {
+    color: var(--color-heading);
+    fill: var(--color-heading);
+    background: transparent;
+}
+
+.flatpickr-weekday {
+    font: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-md);
+}
+
+.flatpickr-day {
+    font: var(--text-sm);
+    color: var(--color-heading);
+    border-radius: 50%;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.flatpickr-day:hover {
+    background: var(--color-border-card);
+    color: var(--color-heading);
+    border: none;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    background: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+}
+
+.flatpickr-day.today {
+    border: 1px solid var(--color-btn-primary);
+    border-radius: 50%;
+    color: var(--color-btn-primary);
+    font-weight: 600;
+}
+
+.flatpickr-day.today:hover {
+    background: var(--color-btn-primary);
+    color: var(--color-background);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: var(--color-text-sm);
+}
+
+.flatpickr-day.flatpickr-disabled {
+    color: var(--color-text-sm);
+    opacity: 0.4;
+}
+
+.flatpickr-input::placeholder {
+    color: var(--color-text-md);
+    font: var(--text-md);
+}
+
+.flatpickr-monthDropdown-months {
+    background: var(--color-background);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    color: var(--color-heading);
+    font: var(--text-md);
+    padding: var(--spacing-xs);
+}
+
+.flatpickr-monthDropdown-months option {
+    background: var(--color-background);
+    color: var(--color-heading);
+    font: var(--text-sm);
+    padding: var(--spacing-xs);
+}
+
+.flatpickr-monthDropdown-months option:checked,
+.flatpickr-monthDropdown-months option:hover {
+    background: var(--color-btn-primary);
+    color: var(--color-background);
+}
+
+#modal-reserva,
+#modal-1,
+#modal-editar-espaco {
+    overflow: visible;
+}
+
+#modal-reserva .modal-body,
+#modal-1 .modal-body,
+#modal-editar-espaco .modal-body {
+    overflow: visible;
+}
+
+.flatpickr-calendar.static {
+    z-index: 9999;
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+@media (max-width: 940px) {
+    body {
+        overflow-x: hidden;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "main";
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 16px; 
+        gap: 50px;       
+    }
+
+    .header-actions, .nav-actions, .user-menu { 
+        display: flex;
+        align-items: center;
+        gap: 12px;      
+    }
+
+    .logo {
+        content: url('../../../icons/logo-mobile.svg');
+    }
+
+    aside {
+        position: fixed;
+        top: 112px;
+        left: 0;
+        width: 75%;
+        max-width: 320px;
+        height: calc(100dvh - 112px);
+        z-index: 100;
+        background-color: var(--color-background);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    aside.aberto {
+        transform: translateX(0);
+    }
+
+    .hamburguer {
+        display: block;
+    }
+
+    main {
+        padding: 20px 16px;
+    }
+
+    .painel-admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .tabs-list {
+        gap: 24px;
+    }
+
+    .tab {
+        font-size: 0.875rem;
+        padding: 10px 0;
+    }
+
+    .filtros-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .campo-filtro {
+        width: 100%;
+    }
+
+    .campo-filtro input,
+    .campo-filtro select {
+        width: 100%;
+    }
+
+    .filtros-container .btn-action {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .aba-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .aba-header .btn-action {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .usuarios-busca {
+        width: 100%;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .input-busca {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .usuarios-busca .btn-action {
+        width: 100%;
+    }
+
+    .usuarios-container .aba-header>.btn-action {
+        width: 100%;
+    }
+
+    .custom-select,
+    .custom-select-trigger {
+        width: 100%;
+    }
+
+    .tabela-container {
+        border: none;
+        border-radius: 0;
+        overflow: visible;
+        background: transparent;
+    }
+
+    .tabela-reservas thead {
+        display: none;
+    }
+
+    .tabela-reservas {
+        min-width: unset;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .tabela-reservas tbody {
+        display: contents;
+    }
+
+    .tabela-reservas tr {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--color-border-card);
+        border-radius: var(--radius-lg);
+        padding: 14px 16px;
+        gap: 8px;
+        background-color: var(--color-background);
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .tabela-reservas td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+        border-top: none;
+        font-size: 0.8125rem;
+        white-space: normal;
+        gap: 16px; 
+    }
+
+    .tabela-reservas td {
+        text-align: right;
+    }
+
+    .tabela-reservas td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--color-heading);
+        font-size: 0.75rem;
+        flex-shrink: 0; 
+        text-align: left;
+    }
+
+    .tabela-reservas td {
+        display: flex;
+    }
+    
+    .tabela-reservas td {
+        word-break: keep-all; 
+        white-space: normal;
+    }
+
+    .tabela-reservas td {
+        justify-content: space-between;
+    }
+
+    .tabela-reservas td:last-child {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+        padding-top: 10px;
+        border-top: 1px solid var(--color-border-card);
+        justify-content: stretch;
+    }
+
+    .tabela-reservas td:last-child::before {
+        display: none;
+    }
+
+    .tabela-reservas td:last-child .btn-action {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .tabela-reservas .btn-action {
+        padding: 7px 14px;
+        font-size: 0.8125rem;
+        flex: 0 0 auto;
+    }
+
+    .aba-header .btn-action {
+        width: 100%;
+        justify-content: center;
+        padding: 10px var(--spacing-md);
+    }
+
+    .btn-excluir-reserva-admin,
+    .btn-reativar-reserva-admin {
+        width: 100% !important;
+    }
+}
+
+.espacos-container .aba-header:not(:first-child) {
+    margin-top: 24px;
+}
+
+.status.inativo {
+    background-color: var(--color-border-card);
+    color: var(--color-text-md);
+}
+
+@media (min-width: 769px) and (max-width: 1300px) {
+    .espacos-container td[data-label="Ações"] {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 4px;
+        align-items: center;
+    }
+
+    .espacos-container td[data-label="Ações"] .btn-action {
+        padding: 7px 9px;
+        font-size: 12px;
+        min-width: auto;
+    }
+}
+
+.upload-imagem-label {
+    min-height: 44px;
+    border: 1px dashed var(--color-border-card);
+    border-radius: var(--radius-md);
+    background-color: transparent;
+    color: var(--color-text-md);
+    font: var(--text-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    transition: 0.2s ease;
+}
+
+.upload-imagem-label:hover {
+    border-color: var(--color-heading);
+    color: var(--color-heading);
+}
+
+#grupoEstacaoCadastro {
+    display: block !important;
+    width: 100%;
+}
+
+#grupoEstacaoCadastro label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#grupoEstacaoCadastro input {
+    display: block;
+    width: 100%;
+}
+
+#camposCadastroEspaco {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 16px 12px;
+    }
+
+    .tabs-list {
+        gap: 16px;
+    }
+
+    .tab {
+        font-size: 0.8125rem;
+    }
+
+    .custom-select,
+    .custom-select-trigger {
+        width: 100%;
+    }
+
+    .tabela-reservas {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.25rem;
+    }
+
+    h2 {
+        font-size: 1.0625rem;
+    }
+}
+
+#modal-cadastrar-espaco {
+    width: 420px !important;
+    max-width: 95vw !important;
+    overflow-x: hidden !important;
+}
+
+#modal-cadastrar-espaco .modal-body {
+    overflow-x: hidden !important;
+}
+
+#modal-cadastrar-espaco #camposCadastroEspaco {
+    display: flex;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+#modal-cadastrar-espaco #grupoSalaCadastro {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+}
+
+#modal-cadastrar-espaco #grupoSalaCadastro .input-group {
+    width: 100% !important;
+    flex: none !important;
+}
+
+#modal-cadastrar-espaco .input-group {
+    width: 100% !important;
+}
+
+#modal-cadastrar-espaco input,
+#modal-cadastrar-espaco select,
+#modal-cadastrar-espaco .upload-imagem-label {
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+#modal-cadastrar-espaco {
+    width: 420px !important;
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+#modal-cadastrar-espaco .modal-footer {
+    display: flex;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    #modal-cadastrar-espaco {
+        width: calc(100vw - 32px) !important;
+    }
+
+    #modal-cadastrar-espaco .modal-footer {
+        flex-direction: column !important;
+    }
+
+    #modal-cadastrar-espaco .modal-footer button {
+        width: 100% !important;
+    }
+}
+
+#toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    width: 340px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border-card);
+    border-left: 5px solid var(--color-btn-primary);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    animation: toastEntrada .3s ease, toastSaida .3s ease 3.7s forwards;
+}
+
+.toast strong {
+    display: block;
+    color: var(--color-heading);
+    font: var(--text-md);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.toast span {
+    color: var(--color-text-md);
+    font: var(--text-sm);
+}
+
+.toast.sucesso {
+    border-left-color: var(--color-text-green);
+}
+
+.toast.erro {
+    border-left-color: var(--color-text-red);
+}
+
+.toast.aviso {
+    border-left-color: var(--color-btn-primary);
+}
+
+@keyframes toastEntrada {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSaida {
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+.btn-remover-usuario {
+    background-color: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn-remover-usuario:hover {
+    opacity: 0.8;
+}
+
+.btn-reenviar {
+    background-color: #6B7280;
+    color: var(--color-background);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn-reenviar:hover {
+    opacity: 0.8;
+}
+
+.btn-editar-espaco,
+.btn-toggle-espaco {
+    background-color: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn-editar-espaco {
+    margin-right: 8px;
+}
+
+.btn-editar-espaco:hover,
+.btn-toggle-espaco:hover {
+    opacity: 0.8;
+    outline: none;
+}
+
+.group-spacing {
+    margin-bottom: 16px;
+}
+
+.row-spacing {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.flex-2 {
+    flex: 2;
+}
+
+.msg-erro-modal {
+    display: none;
+    color: #EF4444;
+    font-size: 0.78rem;
+    margin-top: 4px;
+}
+
+#modal-detalhes-usuario::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.btn-detalhes-usuario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    color: var(--color-text-md);
+    font: var(--text-md);
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-detalhes-usuario:hover {
+    background: var(--color-border-card);
+    color: var(--color-text-md);
+    outline: none;
+}
+
+button.btn-detalhes-usuario:disabled {
+    background-color: transparent;
+    border: 1px solid var(--color-border-card);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#modal-detalhes-usuario {
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    width: 440px; 
+    max-width: 95vw; 
+    background: var(--color-background);
+}
+
+.modal-detalhes-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.modal-detalhes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--color-border-card);
+}
+
+.modal-detalhes-header h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    margin: 0;
+}
+
+.modal-detalhes-header .btn-fechar-topo {
+    background: none;
+    border: none;
+    color: var(--color-text-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.modal-detalhes-header .btn-fechar-topo:hover {
+    color: var(--color-heading);
+}
+
+.modal-detalhes-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.usuario-perfil-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--color-background);
+    filter: brightness(0.98);
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.usuario-avatar-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-border-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid var(--color-background);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.usuario-perfil-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.usuario-perfil-info p {
+    font-size: 0.82rem;
+    color: var(--color-text-sm);
+    margin: 0;
+}
+
+.usuario-campos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.usuario-campo-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.usuario-campo-item label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-md);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.usuario-campo-item input {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--color-border-card);
+    border: 1px solid var(--color-border-card);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--color-text-md);
+    outline: none;
+    cursor: not-allowed;
+}
+
+.modal-detalhes-footer {
+    padding: 16px 24px;
+    background: var(--color-background);
+    filter: brightness(0.98);
+    border-top: 1px solid var(--color-border-card);
+    display: flex;
+    justify-content: flex-end;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.btn-fechar-painel {
+    background-color: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn-fechar-painel:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    #toast-container {
+        top: 16px;
+        left: 16px;
+        right: 16px;
+    }
+
+    #modal-detalhes-usuario {
+        width: calc(100vw - 32px); 
+    }
+
+    .toast {
+        width: 100%;
+    }
+}

@@ -1,0 +1,305 @@
+.dashboard {
+    height: 100%;
+    width: 100%;
+    padding: 24px 50px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px;
+}
+
+/* div {
+    border: 1px solid red;
+} */
+
+.dashboard .dashboard-header {
+    grid-column: 1/3;
+}
+
+.stats-grid {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.stats-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 28px;
+    gap: 10px;
+    width: clamp(140px, 22vw, 260px);
+    height: clamp(120px, 12vh, 140px);
+    border: 1px solid var(--color-border-card);
+    border-radius: 20px;
+}
+
+.stats-card > div > h2 {
+    display: flex;
+    line-height: 100%;
+}
+
+.dashboard-subtitle {
+    display: block;
+    border-bottom: 1px solid var(--color-border-card);
+    line-height: 180%;
+}
+
+
+.today-reservations .reservation-card-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.reservation-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: 1px solid var(--color-border-card);
+    border-radius: 20px;
+    padding: 26px;
+    cursor: pointer;
+}
+
+.reservation-card img {
+    width: 70px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0; /* Impede que a imagem seja comprimida/esmagada */
+}
+
+.reservation-card div:nth-child(1) {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.fast-actions-buttons-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+.fast-action-btn {
+    text-align: start;
+    width: 100%;
+    background-color: var(--color-btn-primary);
+    color: var(--color-background);
+    padding: 14px 24px;
+    border-radius: 16px;
+    max-height: 100px;
+}
+
+.fast-actions-buttons-wrap .fast-action-btn:last-child {
+    background: none;
+    color: var(--color-btn-primary);
+    outline: 1px solid var(--color-border-card);
+    display: block;
+    align-content: center;
+}
+
+.fast-action-btn:hover {
+    background: var(--color-heading);
+    outline: 1px solid var(--color-border-card);
+    transition: 0.2s ease;
+}
+
+.fast-actions-buttons-wrap .fast-action-btn:last-child:hover {
+    background: var(--color-heading);
+    color: var(--color-background);
+    transition: 0.2s ease;
+}
+
+.flatpickr-calendar {
+    background: var(--color-background);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    font-family: var(--main-font);
+}
+
+.flatpickr-months {
+    padding: var(--spacing-xs) 0;
+    border-bottom: 1px solid var(--color-border-card);
+}
+
+.flatpickr-month {
+    color: var(--color-heading);
+}
+
+.flatpickr-current-month {
+    font: var(--heading-4);
+    color: var(--color-heading);
+}
+
+.flatpickr-monthDropdown-months,
+.numInputWrapper input {
+    font: var(--text-md);
+    color: var(--color-heading);
+    background: transparent;
+}
+
+.flatpickr-prev-month,
+.flatpickr-next-month {
+    color: var(--color-text-md);
+    fill: var(--color-text-md);
+    transition: all 0.2s ease;
+}
+
+.flatpickr-prev-month svg,
+.flatpickr-next-month svg {
+    fill: var(--color-text-md);
+    transition: fill 0.2s ease;
+}
+
+.flatpickr-prev-month:hover,
+.flatpickr-next-month:hover,
+.flatpickr-calendar .flatpickr-prev-month:hover svg,
+.flatpickr-calendar .flatpickr-next-month:hover svg {
+    color: var(--color-heading);
+    fill: var(--color-heading);
+    background: transparent; 
+}
+
+.flatpickr-weekday {
+    font: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-md);
+}
+
+.flatpickr-day {
+    font: var(--text-sm);
+    color: var(--color-heading);
+    border-radius: 50%; 
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1; 
+    box-sizing: border-box;
+}
+
+.flatpickr-day:hover {
+    background: var(--color-border-card);
+    color: var(--color-heading);
+    border: none;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.selected:hover {
+    background: var(--color-btn-primary);
+    color: var(--color-background);
+    border: none;
+}
+
+.flatpickr-day.today {
+    border: 1px solid var(--color-btn-primary);
+    border-radius: 50%;
+    color: var(--color-btn-primary);
+    font-weight: 600;
+}
+
+.flatpickr-day.today:hover {
+    background: var(--color-btn-primary);
+    color: var(--color-background);
+}
+
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: var(--color-text-sm);
+}
+
+.flatpickr-day.flatpickr-disabled {
+    color: var(--color-text-sm);
+    opacity: 0.4;
+}
+
+.flatpickr-input::placeholder {
+    color: var(--color-text-md);
+    font: var(--text-md);
+}
+
+.flatpickr-monthDropdown-months {
+    background: var(--color-background);
+    border: 1px solid var(--color-border-card);
+    border-radius: var(--radius-md);
+    color: var(--color-heading);
+    font: var(--text-md);
+    padding: var(--spacing-xs);
+}
+
+.flatpickr-monthDropdown-months option {
+    background: var(--color-background);
+    color: var(--color-heading);
+    font: var(--text-sm);
+    padding: var(--spacing-xs);
+}
+
+.flatpickr-monthDropdown-months option:checked,
+.flatpickr-monthDropdown-months option:hover {
+    background: var(--color-btn-primary);
+    color: var(--color-background);
+}
+
+#modal-reserva, 
+#modal-1 {
+    overflow: visible;
+}
+
+#modal-reserva .modal-body, 
+#modal-1 .modal-body {
+    overflow: visible;
+}
+
+.flatpickr-calendar.static {
+    z-index: 9999;
+    position: absolute;
+    top: 100%;
+    left: 0;
+}
+
+#modal-reserva, 
+#modal-1,
+#modal-2 {
+    overflow: visible;
+}
+
+#modal-reserva .modal-body, 
+#modal-1 .modal-body,
+#modal-2 .modal-body {
+    overflow: visible;
+}
+
+@media (max-width: 768px) {
+
+    .stats-grid {
+        gap: 24px;
+        justify-content: center;
+    }
+
+    .stats-card {
+        padding: 6px 8px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto; 
+    }
+
+    .dashboard .dashboard-header {
+        grid-column: 1;
+    }
+
+    .today-reservations,
+    .fast-actions {
+        grid-column: 1; 
+        width: 100%;
+    }
+
+}
